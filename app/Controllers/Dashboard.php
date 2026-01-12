@@ -32,10 +32,11 @@ class Dashboard extends BaseController
             'job_selesai' => $jobModel->where('status', 'Selesai')->countAllResults(),
             'pengiriman_menunggu' => $pengirimanModel->where('status', 'Menunggu')->countAllResults(),
             'pengiriman_proses' => $pengirimanModel->where('status', 'Dalam Pengiriman')->countAllResults(),
+            'pengiriman_selesai' => $pengirimanModel->where('status', 'Terima Penuh')->countAllResults(),
             
             // Recent data
             'recent_jobs' => $jobModel->orderBy('created_at', 'DESC')->limit(5)->findAll(),
-            'recent_pengiriman' => $pengirimanModel->orderBy('created_at', 'DESC')->limit(5)->findAll(),
+            'recent_shipments' => $pengirimanModel->orderBy('created_at', 'DESC')->limit(5)->findAll(),
         ];
 
         return view('dashboard', $data);

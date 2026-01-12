@@ -116,9 +116,30 @@ class StaffGudangController extends BaseController
         $model = new StaffGudangModel();
         $id = $this->request->getPost('id');
 
+        // Check if record exists
+        $staff = $model->find($id);
+        if (!$staff) {
+            return redirect()->to('/staff')->with('error', 'Data staf tidak ditemukan!');
+        }
+
+        // Get input NIP and normalize for comparison
+        $inputNip = strtoupper($this->request->getPost('nip'));
+        $currentNip = strtoupper($staff['nip']);
+
+        // Check if NIP is unique (only if it changed)
+        if ($inputNip !== $currentNip) {
+            $existingNip = $model->where('nip', $inputNip)
+                                 ->where('id !=', $id)
+                                 ->first();
+            
+            if ($existingNip) {
+                return redirect()->back()->withInput()->with('error', 'NIP sudah terdaftar untuk staf lain!');
+            }
+        }
+
         // FIX #4: Validasi dengan syntax yang benar
         $rules = [
-            'nip' => "required|min_length[3]|max_length[20]|is_unique[staff_gudang.nip,id,{$id}]",
+            'nip' => 'required|min_length[3]|max_length[20]',
             'nama_lengkap' => 'required|min_length[3]|max_length[100]',
             'jabatan' => 'required|min_length[3]|max_length[50]',
             'no_telepon' => 'required|min_length[10]|max_length[20]',
@@ -137,7 +158,7 @@ class StaffGudangController extends BaseController
 
         try {
             $updateData = [
-                'nip' => strtoupper($this->request->getPost('nip')),
+                'nip' => $inputNip,
                 'nama_lengkap' => $this->request->getPost('nama_lengkap'),
                 'jabatan' => $this->request->getPost('jabatan'),
                 'no_telepon' => $this->request->getPost('no_telepon'),
@@ -151,7 +172,7 @@ class StaffGudangController extends BaseController
             if ($result) {
                 return redirect()->to('/staff')->with('success', 'Data staf berhasil diupdate!');
             } else {
-                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data. Tidak ada perubahan atau ID tidak ditemukan.');
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
             }
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data: ' . $e->getMessage());

@@ -91,6 +91,12 @@ class MesinPercetakan extends BaseController
         $model = new MesinPercetakanModel();
         $id = $this->request->getPost('id');
 
+        // Check if record exists
+        $mesin = $model->find($id);
+        if (!$mesin) {
+            return redirect()->to('/mesin')->with('error', 'Data tidak ditemukan!');
+        }
+
         $rules = [
             'kode_mesin' => "required|is_unique[mesin_percetakan.kode_mesin,id,{$id}]",
             'nama_mesin' => 'required|min_length[5]',
@@ -105,7 +111,7 @@ class MesinPercetakan extends BaseController
         }
 
         try {
-            $model->update($id, [
+            $result = $model->update($id, [
                 'kode_mesin' => strtoupper($this->request->getPost('kode_mesin')),
                 'nama_mesin' => $this->request->getPost('nama_mesin'),
                 'tipe' => $this->request->getPost('tipe'),
@@ -116,7 +122,11 @@ class MesinPercetakan extends BaseController
                 'keterangan' => $this->request->getPost('keterangan')
             ]);
 
-            return redirect()->to('/mesin')->with('success', 'Mesin berhasil diupdate!');
+            if ($result) {
+                return redirect()->to('/mesin')->with('success', 'Mesin berhasil diupdate!');
+            } else {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
+            }
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal mengupdate: ' . $e->getMessage());
         }

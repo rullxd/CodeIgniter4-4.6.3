@@ -16,22 +16,6 @@
             background: #f8f9fa;
             padding-bottom: 100px;
         }
-        .navbar-custom {
-            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .navbar-custom .nav-link {
-            color: rgba(255,255,255,0.8) !important;
-            transition: all 0.3s ease;
-        }
-        .navbar-custom .nav-link:hover {
-            color: white !important;
-            transform: translateY(-2px);
-        }
-        .navbar-custom .nav-link.active {
-            color: #00d4ff !important;
-            font-weight: 600;
-        }
         .hero-section {
             background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
             color: white;
@@ -189,23 +173,72 @@
         .modal-header .btn-close {
             filter: brightness(0) invert(1);
         }
-        .theme-toggle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: transparent;
+        .footer-section {
+            margin-bottom: 10px;
+        }
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
             color: white;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        }
+        .social-icons {
             display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
         }
-        .theme-toggle:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(20deg);
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .footer-bottom a {
+            color: rgba(255,255,255,0.9);
+            transition: color 0.3s ease;
+        }
+        .footer-bottom a:hover {
+            color: white;
         }
     </style>
 </head>
@@ -233,43 +266,7 @@
     </div>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="<?= site_url('dashboard'); ?>" style="color: white; font-size: 1.3rem;">
-                <i class="bi bi-speedometer2"></i> Dashboard
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('dashboard'); ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('staff'); ?>"><i class="bi bi-people"></i> Data Staf</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('mesin'); ?>"><i class="bi bi-printer"></i> Mesin</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="<?= site_url('inventori'); ?>"><i class="bi bi-box"></i> Inventori</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('job-order'); ?>"><i class="bi bi-briefcase"></i> Job Order</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('pengiriman'); ?>"><i class="bi bi-truck"></i> Pengiriman</a>
-                    </li>
-                    <li class="nav-item ms-3">
-                        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
-                            <i class="bi bi-moon-stars-fill"></i>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <?= view('components/navbar'); ?>
 
     <!-- HERO SECTION -->
     <div class="hero-section">
@@ -470,10 +467,12 @@
                                 </span>
                             </td>
                             <td>
-                                <button class="btn btn-sm btn-warning" onclick="editBahan(<?= $bahan['id']; ?>)" data-bs-toggle="modal" data-bs-target="#modalEdit">
-                                    <i class="bi bi-pencil"></i> Edit
+                                <button class="btn btn-sm btn-warning" 
+                                        onclick="editBahan(<?= $bahan['id'] ?>)"
+                                        title="Edit">
+                                    <i class="bi bi-pencil"></i>
                                 </button>
-                                <form action="<?= site_url('inventori/delete/' . $bahan['id']); ?>" method="POST" style="display: inline;" onsubmit="return confirm('Yakin hapus?');">
+                                <form action="<?= site_url('inventori/delete/' . $bahan['id']); ?>" method="POST" style="display: inline;" onsubmit="return confirm('Yakin hapus bahan <?= esc($bahan['nama_bahan'], 'js') ?>?');">
                                     <?= csrf_field(); ?>
                                     <button type="submit" class="btn btn-sm btn-danger">
                                         <i class="bi bi-trash"></i> Hapus
@@ -515,37 +514,47 @@
                     <?= csrf_field(); ?>
                     <input type="hidden" id="editId" name="id">
                     <div class="modal-body">
-                        <div class="mb-3">
-                            <label for="editKodeBahan" class="form-label">Kode Bahan</label>
-                            <input type="text" class="form-control" id="editKodeBahan" name="kode_bahan" required>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editKodeBahan" class="form-label">Kode Bahan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editKodeBahan" name="kode_bahan" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editSatuan" class="form-label">Satuan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editSatuan" name="satuan" required>
+                            </div>
                         </div>
                         <div class="mb-3">
-                            <label for="editNamaBahan" class="form-label">Nama Bahan</label>
+                            <label for="editNamaBahan" class="form-label">Nama Bahan <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="editNamaBahan" name="nama_bahan" required>
                         </div>
                         <div class="mb-3">
-                            <label for="editStokAwal" class="form-label">Stok Awal</label>
-                            <input type="number" class="form-control" id="editStokAwal" name="stok_awal" required>
+                            <label for="editDeskripsi" class="form-label">Deskripsi</label>
+                            <textarea class="form-control" id="editDeskripsi" name="deskripsi" rows="2"></textarea>
                         </div>
-                        <div class="mb-3">
-                            <label for="editStokMinimum" class="form-label">Stok Minimum</label>
-                            <input type="number" class="form-control" id="editStokMinimum" name="stok_minimum" required>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editStokMinimum" class="form-label">Stok Minimum</label>
+                                <input type="number" class="form-control" id="editStokMinimum" name="stok_minimum">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editHarga" class="form-label">Harga Satuan</label>
+                                <input type="number" class="form-control" id="editHarga" name="harga_satuan" min="0" step="0.01">
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="editHarga" class="form-label">Harga Satuan</label>
-                            <input type="number" class="form-control" id="editHarga" name="harga_satuan" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="editSupplier" class="form-label">Supplier</label>
-                            <input type="text" class="form-control" id="editSupplier" name="supplier" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="editStatus" class="form-label">Status</label>
-                            <select class="form-select" id="editStatus" name="status" required>
-                                <option value="Tersedia">Tersedia</option>
-                                <option value="Habis">Habis</option>
-                                <option value="Dipesan">Dipesan</option>
-                            </select>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editSupplier" class="form-label">Supplier</label>
+                                <input type="text" class="form-control" id="editSupplier" name="supplier">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editStatus" class="form-label">Status <span class="text-danger">*</span></label>
+                                <select class="form-select" id="editStatus" name="status" required>
+                                    <option value="Tersedia">Tersedia</option>
+                                    <option value="Habis">Habis</option>
+                                    <option value="Dipesan">Dipesan</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -558,13 +567,55 @@
     </div>
 
     <!-- FOOTER -->
-    <div class="footer">
+    <footer class="footer">
         <div class="container">
-            <p style="margin: 0; font-size: 0.9rem;">
-                &copy; 2024 Sistem Manajemen Gudang Percetakan | Dibuat dengan <i class="bi bi-heart-fill" style="color: #ff69b4;"></i>
-            </p>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5><i class="bi bi-box-seam-fill"></i> Gudang Percetakan</h5>
+                        <p class="text-muted">Sistem manajemen gudang percetakan yang modern dan efisien untuk meningkatkan produktivitas perusahaan.</p>
+                        <div class="social-icons mt-3">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5>Link Penting</h5>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Tentang Kami</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Layanan</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Blog</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Kontak</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5>Kontak</h5>
+                        <ul class="footer-links">
+                            <li><i class="bi bi-geo-alt-fill"></i> Jl. Percetakan No. 123, Jakarta</li>
+                            <li><i class="bi bi-telephone-fill"></i> (021) 1234-5678</li>
+                            <li><i class="bi bi-envelope-fill"></i> info@gudangpercetakan.com</li>
+                            <li><i class="bi bi-clock-fill"></i> Senin - Jumat: 08:00 - 17:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="mb-0">
+                    &copy; 2026 Gudang Percetakan. All rights reserved. | 
+                    <a href="#" class="text-decoration-none text-white">Kebijakan Privasi</a> | 
+                    <a href="#" class="text-decoration-none text-white">Syarat & Ketentuan</a>
+                </p>
+            </div>
         </div>
-    </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -603,22 +654,27 @@
         }
 
         // Edit bahan function
-        async function editBahan(id) {
-            try {
-                const response = await fetch(`/inventori/edit/${id}`);
-                const data = await response.json();
-                
-                document.getElementById('editId').value = data.id;
-                document.getElementById('editKodeBahan').value = data.kode_bahan;
-                document.getElementById('editNamaBahan').value = data.nama_bahan;
-                document.getElementById('editStokAwal').value = data.stok_awal;
-                document.getElementById('editStokMinimum').value = data.stok_minimum;
-                document.getElementById('editHarga').value = data.harga_satuan;
-                document.getElementById('editSupplier').value = data.supplier;
-                document.getElementById('editStatus').value = data.status;
-            } catch (error) {
-                alert('Gagal mengambil data bahan');
-            }
+        function editBahan(id) {
+            fetch('<?= base_url('inventori/edit') ?>/' + id)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('editId').value = data.id;
+                    document.getElementById('editKodeBahan').value = data.kode_bahan;
+                    document.getElementById('editNamaBahan').value = data.nama_bahan;
+                    document.getElementById('editDeskripsi').value = data.deskripsi || '';
+                    document.getElementById('editSatuan').value = data.satuan;
+                    document.getElementById('editStokMinimum').value = data.stok_minimum || '';
+                    document.getElementById('editHarga').value = data.harga_satuan || '';
+                    document.getElementById('editSupplier').value = data.supplier || '';
+                    document.getElementById('editStatus').value = data.status;
+                    
+                    var modal = new bootstrap.Modal(document.getElementById('modalEdit'));
+                    modal.show();
+                })
+                .catch(error => {
+                    alert('Error mengambil data: ' + error);
+                    console.error(error);
+                });
         }
 
         // Auto-dismiss alerts

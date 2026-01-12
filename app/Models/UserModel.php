@@ -4,40 +4,34 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 
-class StaffGudangModel extends Model
+class UserModel extends Model
 {
-    protected $table      = 'staff_gudang';
-    protected $primaryKey = 'id';
-    protected $useAutoIncrement = true;
+    protected $table      = 'user';
+    protected $primaryKey = 'Induk';
+    protected $useAutoIncrement = false;
     protected $returnType = 'array';
-    protected $useTimestamps = true;
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
+    protected $useTimestamps = false;
 
     protected $allowedFields = [
-        'nip',
-        'nama_lengkap',
-        'jabatan',
-        'no_telepon',
-        'alamat',
-        'shift',
-        'status'
+        'Induk',
+        'Nama_lengkap',
+        'Alamat',
+        'Kota'
     ];
 
     protected $validationRules = [
-        'nip' => 'required|min_length[3]|max_length[20]|is_unique[staff_gudang.nip,id,{id}]',
-        'nama_lengkap' => 'required|min_length[3]|max_length[100]',
-        'jabatan' => 'required|min_length[3]|max_length[50]',
-        'no_telepon' => 'required|min_length[10]|max_length[20]',
-        'alamat' => 'required|min_length[5]',
-        'shift' => 'required|in_list[Pagi,Siang,Malam]',
-        'status' => 'required|in_list[Aktif,Non-Aktif,Cuti]'
+        'Induk' => 'required|min_length[3]|max_length[20]',
+        'Nama_lengkap' => 'required|min_length[3]|max_length[100]',
+        'Alamat' => 'required|min_length[5]',
+        'Kota' => 'required|min_length[3]|max_length[50]'
     ];
 
     protected $validationMessages = [
-        'nip' => [
-            'required' => 'NIP harus diisi',
-            'is_unique' => 'NIP sudah terdaftar'
+        'Induk' => [
+            'required' => 'Nomor Induk harus diisi',
+        ],
+        'Nama_lengkap' => [
+            'required' => 'Nama Lengkap harus diisi'
         ]
     ];
 }

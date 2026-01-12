@@ -44,3 +44,10 @@ $routes->post('/pengiriman/simpan', 'Pengiriman::simpan');
 $routes->get('/pengiriman/edit/(:num)', 'Pengiriman::edit/$1');
 $routes->post('/pengiriman/update', 'Pengiriman::update');
 $routes->post('/pengiriman/delete/(:num)', 'Pengiriman::delete/$1');
+
+// ===== Manajemen User =====
+$routes->get('/user', 'UserController::user');
+$routes->post('/simpan-user', 'UserController::simpan_user');
+$routes->get('/user/edit/(:any)', 'UserController::edit/$1');
+$routes->post('/user/update', 'UserController::update');
+$routes->post('/user/delete/(:any)', 'UserController::delete/$1');

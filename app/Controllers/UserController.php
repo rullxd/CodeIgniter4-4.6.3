@@ -89,6 +89,12 @@ class UserController extends BaseController
         $induk_lama = $this->request->getPost('induk_lama');
         $induk_baru = $this->request->getPost('induk');
 
+        // Check if record exists
+        $user = $model->find($induk_lama);
+        if (!$user) {
+            return redirect()->to('/user')->with('error', 'Data tidak ditemukan!');
+        }
+
         $rules = [
             'induk' => 'required|min_length[3]|max_length[20]',
             'nama_lengkap' => 'required|min_length[3]|max_length[100]',
@@ -102,23 +108,32 @@ class UserController extends BaseController
 
         try {
             if ($induk_lama != $induk_baru) {
-                $user = $model->find($induk_lama);
+                // Check if new induk already exists
+                $exists = $model->find($induk_baru);
+                if ($exists) {
+                    return redirect()->back()->withInput()->with('error', 'Nomor Induk baru sudah terdaftar!');
+                }
+                
                 $model->delete($induk_lama);
-                $model->insert([
+                $result = $model->insert([
                     'Induk' => $induk_baru,
                     'Nama_lengkap' => $this->request->getPost('nama_lengkap'),
                     'Alamat' => $this->request->getPost('alamat'),
                     'Kota' => $this->request->getPost('kota'),
                 ]);
             } else {
-                $model->update($induk_lama, [
+                $result = $model->update($induk_lama, [
                     'Nama_lengkap' => $this->request->getPost('nama_lengkap'),
                     'Alamat' => $this->request->getPost('alamat'),
                     'Kota' => $this->request->getPost('kota'),
                 ]);
             }
 
-            return redirect()->to('/user')->with('success', 'Data user berhasil diupdate!');
+            if ($result) {
+                return redirect()->to('/user')->with('success', 'Data user berhasil diupdate!');
+            } else {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
+            }
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data: ' . $e->getMessage());
         }

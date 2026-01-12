@@ -11,6 +11,9 @@
     <!-- Theme CSS -->
     <link rel="stylesheet" href="<?= base_url('css/theme.css'); ?>">
     <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
         body {
             background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
             min-height: 100vh;
@@ -29,9 +32,103 @@
         .table-hover tbody tr:hover {
             background-color: rgba(126, 34, 206, 0.1);
         }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(20deg) scale(1.1);
+        }
+        .footer-section {
+            margin-bottom: 10px;
+        }
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .footer-bottom a {
+            color: rgba(255,255,255,0.9);
+            transition: color 0.3s ease;
+        }
+        .footer-bottom a:hover {
+            color: white;
+        }
     </style>
 </head>
 <body>
+    <!-- NAVBAR -->
+    <?= view('components/navbar'); ?>
+
+    <!-- Theme Toggle Button - Removed (now in navbar) -->
 
 <div class="container">
     <!-- Header -->
@@ -235,7 +332,7 @@
                 <h5 class="modal-title"><i class="bi bi-pencil-square"></i> Edit Data User</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="<?= base_url('user/update') ?>" method="post" id="editForm">
+            <form action="<?= base_url('/user/update') ?>" method="post" id="editForm">
                 <?= csrf_field() ?>
                 <input type="hidden" name="induk_lama" id="edit_induk_lama">
                 
@@ -290,9 +387,94 @@
     </div>
 </div>
 
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="footer-section">
+                    <h5><i class="bi bi-box-seam-fill"></i> Gudang Percetakan</h5>
+                    <p class="text-muted">Sistem manajemen gudang percetakan yang modern dan efisien untuk meningkatkan produktivitas perusahaan.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="footer-section">
+                    <h5>Link Penting</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Tentang Kami</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Layanan</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Kontak</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="footer-section">
+                    <h5>Kontak</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt-fill"></i> Jl. Percetakan No. 123, Jakarta</li>
+                        <li><i class="bi bi-telephone-fill"></i> (021) 1234-5678</li>
+                        <li><i class="bi bi-envelope-fill"></i> info@gudangpercetakan.com</li>
+                        <li><i class="bi bi-clock-fill"></i> Senin - Jumat: 08:00 - 17:00</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="mb-0">
+                &copy; 2026 Gudang Percetakan. All rights reserved. | 
+                <a href="#" class="text-decoration-none text-white">Kebijakan Privasi</a> | 
+                <a href="#" class="text-decoration-none text-white">Syarat & Ketentuan</a>
+            </p>
+        </div>
+    </div>
+</footer>
+
 <!-- Bootstrap 5 JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+// Theme Toggle Functionality
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+// Initialize theme from localStorage or system preference
+const savedTheme = localStorage.getItem('theme') || (systemPrefersDark ? 'dark' : 'light');
+html.setAttribute('data-theme', savedTheme);
+updateThemeIcon(savedTheme);
+
+// Theme toggle click handler
+themeToggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+});
+
+function updateThemeIcon(theme) {
+    const icon = themeToggle.querySelector('i');
+    if (theme === 'dark') {
+        icon.classList.remove('bi-moon-stars-fill');
+        icon.classList.add('bi-sun-fill');
+        themeToggle.style.color = '#ffc107';
+    } else {
+        icon.classList.remove('bi-sun-fill');
+        icon.classList.add('bi-moon-stars-fill');
+        themeToggle.style.color = 'white';
+    }
+}
+
 function editUser(induk) {
     // Fetch user data
     fetch('<?= base_url('user/edit') ?>/' + encodeURIComponent(induk))

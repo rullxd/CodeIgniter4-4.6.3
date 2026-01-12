@@ -42,6 +42,8 @@ class JobOrder extends BaseController
             'list_staff' => $staffModel->where('status', 'Aktif')->findAll(),
             'job_menunggu' => (new JobOrderModel())->where('status', 'Menunggu')->countAllResults(),
             'job_proses' => (new JobOrderModel())->where('status', 'Sedang Proses')->countAllResults(),
+            'job_finishing' => (new JobOrderModel())->where('status', 'Finishing')->countAllResults(),
+            'job_selesai' => (new JobOrderModel())->where('status', 'Selesai')->countAllResults(),
         ];
 
         return view('job_order', $data);
@@ -106,6 +108,12 @@ class JobOrder extends BaseController
         $model = new JobOrderModel();
         $id = $this->request->getPost('id');
 
+        // Check if record exists
+        $jo = $model->find($id);
+        if (!$jo) {
+            return redirect()->to('/job-order')->with('error', 'Data tidak ditemukan!');
+        }
+
         $rules = [
             'nomor_jo' => "required|is_unique[job_order.nomor_jo,id,{$id}]",
             'nama_pekerjaan' => 'required|min_length[5]',
@@ -119,7 +127,7 @@ class JobOrder extends BaseController
         }
 
         try {
-            $model->update($id, [
+            $result = $model->update($id, [
                 'nomor_jo' => strtoupper($this->request->getPost('nomor_jo')),
                 'nama_pekerjaan' => $this->request->getPost('nama_pekerjaan'),
                 'deskripsi' => $this->request->getPost('deskripsi'),
@@ -132,7 +140,11 @@ class JobOrder extends BaseController
                 'tgl_selesai' => ($this->request->getPost('status') === 'Selesai') ? date('Y-m-d') : null
             ]);
 
-            return redirect()->to('/job-order')->with('success', 'Job order berhasil diupdate!');
+            if ($result) {
+                return redirect()->to('/job-order')->with('success', 'Job order berhasil diupdate!');
+            } else {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
+            }
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal mengupdate: ' . $e->getMessage());
         }

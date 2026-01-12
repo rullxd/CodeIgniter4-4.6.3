@@ -24,22 +24,6 @@
             padding-bottom: 60px;
         }
 
-        .navbar-custom {
-            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .navbar-custom .nav-link {
-            color: rgba(255,255,255,0.8) !important;
-            transition: all 0.3s ease;
-        }
-        .navbar-custom .nav-link:hover {
-            color: white !important;
-            transform: translateY(-2px);
-        }
-        .navbar-custom .nav-link.active {
-            color: #00d4ff !important;
-            font-weight: 600;
-        }
         .hero-section {
             background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
             color: white;
@@ -194,23 +178,72 @@
         .modal-header .btn-close {
             filter: brightness(0) invert(1);
         }
-        .theme-toggle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: transparent;
+        .footer-section {
+            margin-bottom: 10px;
+        }
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
             color: white;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        }
+        .social-icons {
             display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
         }
-        .theme-toggle:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(20deg);
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .footer-bottom a {
+            color: rgba(255,255,255,0.9);
+            transition: color 0.3s ease;
+        }
+        .footer-bottom a:hover {
+            color: white;
         }
     </style>
 </head>
@@ -239,43 +272,7 @@
     </div>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="<?= site_url('dashboard'); ?>" style="color: white; font-size: 1.3rem;">
-                <i class="bi bi-speedometer2"></i> Dashboard
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('dashboard'); ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="<?= site_url('staff'); ?>"><i class="bi bi-people"></i> Data Staf</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('mesin'); ?>"><i class="bi bi-printer"></i> Mesin</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('inventori'); ?>"><i class="bi bi-box"></i> Inventori</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('job-order'); ?>"><i class="bi bi-briefcase"></i> Job Order</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('pengiriman'); ?>"><i class="bi bi-truck"></i> Pengiriman</a>
-                    </li>
-                    <li class="nav-item ms-3">
-                        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
-                            <i class="bi bi-moon-stars-fill"></i>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <?= view('components/navbar'); ?>
 
     <!-- HERO SECTION -->
     <div class="hero-section">
@@ -540,11 +537,12 @@
                                         title="Edit">
                                     <i class="bi bi-pencil-fill"></i>
                                 </button>
-                                <button class="btn btn-sm btn-danger" 
-                                        onclick="deleteStaff(<?= $staff['id'] ?>, '<?= esc($staff['nama_lengkap'], 'js') ?>')"
-                                        title="Hapus">
-                                    <i class="bi bi-trash-fill"></i>
-                                </button>
+                                <form action="<?= site_url('staff/delete/' . $staff['id']); ?>" method="POST" style="display: inline;" onsubmit="return confirm('Yakin hapus data <?= esc($staff['nama_lengkap'], 'js') ?>?');">
+                                    <?= csrf_field(); ?>
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -570,13 +568,6 @@
             </div>
             <?php endif; ?>
         </div>    </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Sistem Gudang Percetakan. All Rights Reserved.</p>
-        </div>
-    </footer>
 
 <!-- MODAL - Edit Staff -->
 <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
@@ -773,25 +764,6 @@ function editStaff(id) {
             alert('Error loading data: ' + error);
             console.error(error);
         });
-}
-
-function deleteStaff(id, nama) {
-    if (confirm('Yakin ingin menghapus data "' + nama + '"?')) {
-        // FIX #5: Create form and submit dengan POST method
-        var form = document.createElement('form');
-        form.method = 'POST';
-        form.action = '<?= base_url('staff/delete') ?>/' + id;
-        
-        // Add CSRF token
-        var csrfInput = document.createElement('input');
-        csrfInput.type = 'hidden';
-        csrfInput.name = '<?= csrf_token() ?>';
-        csrfInput.value = '<?= csrf_hash() ?>';
-        form.appendChild(csrfInput);
-        
-        document.body.appendChild(form);
-        form.submit();
-    }
 }
 
 // Auto dismiss alerts

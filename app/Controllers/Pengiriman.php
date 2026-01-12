@@ -39,6 +39,7 @@ class Pengiriman extends BaseController
             'list_joborder' => $jobOrderModel->where('status', 'Selesai')->findAll(),
             'pengiriman_menunggu' => (new PengirimanModel())->where('status', 'Menunggu')->countAllResults(),
             'pengiriman_proses' => (new PengirimanModel())->where('status', 'Dalam Pengiriman')->countAllResults(),
+            'pengiriman_terima' => (new PengirimanModel())->where('status', 'Terima Penuh')->countAllResults(),
         ];
 
         return view('pengiriman', $data);
@@ -98,21 +99,51 @@ class Pengiriman extends BaseController
         $model = new PengirimanModel();
         $id = $this->request->getPost('id');
 
+        // Check if record exists
+        $pengiriman = $model->find($id);
+        if (!$pengiriman) {
+            return redirect()->to('/pengiriman')->with('error', 'Data pengiriman tidak ditemukan!');
+        }
+
+        // Get input nomor_pengiriman and normalize for comparison
+        $inputNomor = strtoupper($this->request->getPost('nomor_pengiriman'));
+        $currentNomor = strtoupper($pengiriman['nomor_pengiriman']);
+
+        // Check if nomor_pengiriman is unique (only if it changed)
+        if ($inputNomor !== $currentNomor) {
+            $existingNomor = $model->where('nomor_pengiriman', $inputNomor)
+                                   ->where('id !=', $id)
+                                   ->first();
+            
+            if ($existingNomor) {
+                return redirect()->back()->withInput()->with('error', 'Nomor pengiriman sudah terdaftar!');
+            }
+        }
+
         $rules = [
-            'nomor_pengiriman' => "required|is_unique[pengiriman.nomor_pengiriman,id,{$id}]",
+            'nomor_pengiriman' => 'required|min_length[3]',
+            'nama_driver' => 'required|min_length[3]',
+            'no_telp_driver' => 'required|min_length[10]',
+            'alamat_tujuan' => 'required|min_length[10]',
             'status' => 'required|in_list[Menunggu,Dalam Pengiriman,Terima Penuh,Kembali]',
         ];
 
         if (!$this->validate($rules)) {
             $errors = $this->validator->getErrors();
-            $errorMsg = implode('<br>', array_values($errors));
+            $errorMessages = array_values($errors);
+            $errorMsg = implode('<br>', $errorMessages);
             return redirect()->back()->withInput()->with('error', $errorMsg);
         }
 
         try {
             $updateData = [
-                'nomor_pengiriman' => strtoupper($this->request->getPost('nomor_pengiriman')),
+                'nomor_pengiriman' => $inputNomor,
                 'nama_driver' => $this->request->getPost('nama_driver'),
+                'no_telp_driver' => $this->request->getPost('no_telp_driver'),
+                'no_plat_kendaraan' => $this->request->getPost('no_plat_kendaraan'),
+                'alamat_tujuan' => $this->request->getPost('alamat_tujuan'),
+                'nama_penerima' => $this->request->getPost('nama_penerima'),
+                'no_telp_penerima' => $this->request->getPost('no_telp_penerima'),
                 'status' => $this->request->getPost('status'),
                 'keterangan' => $this->request->getPost('keterangan')
             ];
@@ -121,11 +152,15 @@ class Pengiriman extends BaseController
                 $updateData['tgl_diterima'] = date('Y-m-d');
             }
 
-            $model->update($id, $updateData);
+            $result = $model->update($id, $updateData);
 
-            return redirect()->to('/pengiriman')->with('success', 'Data pengiriman berhasil diupdate!');
+            if ($result) {
+                return redirect()->to('/pengiriman')->with('success', 'Data pengiriman berhasil diupdate!');
+            } else {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
+            }
         } catch (\Exception $e) {
-            return redirect()->back()->withInput()->with('error', 'Gagal mengupdate: ' . $e->getMessage());
+            return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data: ' . $e->getMessage());
         }
     }
 

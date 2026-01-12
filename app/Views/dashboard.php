@@ -48,41 +48,6 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
         
-        .navbar-custom {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-        }
-        .navbar-custom .nav-link {
-            color: rgba(255,255,255,0.8) !important;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-        .navbar-custom .nav-link:hover {
-            color: white !important;
-            transform: translateY(-2px);
-        }
-        .navbar-custom .nav-link.active {
-            color: var(--accent-color) !important;
-            font-weight: 600;
-        }
-        .theme-toggle {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-        }
-        .theme-toggle:hover {
-            background: rgba(255,255,255,0.3);
-            transform: rotate(180deg);
-        }
         .hero-section {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
@@ -273,6 +238,73 @@
                 transform: translateY(0);
             }
         }
+        .footer-section {
+            margin-bottom: 10px;
+        }
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .footer-bottom a {
+            color: rgba(255,255,255,0.9);
+            transition: color 0.3s ease;
+        }
+        .footer-bottom a:hover {
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -297,45 +329,8 @@
             </div>
         </div>
     </div>
-
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="<?= site_url('dashboard'); ?>" style="color: white; font-size: 1.3rem;">
-                <i class="bi bi-speedometer2"></i> Dashboard
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="<?= site_url('dashboard'); ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('staff'); ?>"><i class="bi bi-people"></i> Data Staf</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('mesin'); ?>"><i class="bi bi-printer"></i> Mesin</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('inventori'); ?>"><i class="bi bi-box"></i> Inventori</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('job-order'); ?>"><i class="bi bi-briefcase"></i> Job Order</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('pengiriman'); ?>"><i class="bi bi-truck"></i> Pengiriman</a>
-                    </li>
-                    <li class="nav-item ms-3">
-                        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
-                            <i class="bi bi-moon-stars-fill"></i>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <?= view('components/navbar'); ?>
 
     <!-- HERO SECTION -->
     <div class="hero-section">
@@ -404,7 +399,7 @@
             <div class="col-md-2 col-sm-6 mb-3">
                 <div class="stat-card">
                     <div class="stat-icon">
-                        <i class="bi bi-wrench-adjustable-fill"></i>
+                        <i class="bi bi-gear-fill"></i>
                     </div>
                     <div class="stat-value"><?= $mesin_baik ?? 0; ?></div>
                     <div class="stat-label">Mesin Baik</div>
@@ -468,6 +463,22 @@
                     </div>
                     <div class="stat-value" style="color: #6f42c1;"><?= $pengiriman_proses ?? 0; ?></div>
                     <div class="stat-label">Pengiriman</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL CHARTS -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-3">
+                <div class="recent-section">
+                    <h5><i class="bi bi-graph-up"></i> Status Job Order</h5>
+                    <canvas id="jobStatusChart" height="140"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="recent-section">
+                    <h5><i class="bi bi-pie-chart"></i> Status Pengiriman</h5>
+                    <canvas id="shipmentStatusChart" height="140"></canvas>
                 </div>
             </div>
         </div>
@@ -638,38 +649,108 @@
     </div>
 
     <!-- FOOTER -->
-    <div class="footer">
+    <footer class="footer">
         <div class="container">
-            <div class="row mb-4">
-                <div class="col-md-4">
-                    <h6>Tentang Sistem</h6>
-                    <p style="font-size: 0.9rem;">Sistem Manajemen Gudang Percetakan membantu mengelola operasional percetakan secara efisien dan terintegrasi.</p>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5><i class="bi bi-box-seam-fill"></i> Gudang Percetakan</h5>
+                        <p class="text-muted">Sistem manajemen gudang percetakan yang modern dan efisien untuk meningkatkan produktivitas perusahaan.</p>
+                        <div class="social-icons mt-3">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <h6>Navigasi</h6>
-                    <ul style="list-style: none; padding: 0;">
-                        <li><a href="<?= site_url('dashboard'); ?>" style="color: rgba(255,255,255,0.8); text-decoration: none;">Dashboard</a></li>
-                        <li><a href="<?= site_url('staff'); ?>" style="color: rgba(255,255,255,0.8); text-decoration: none;">Data Staf</a></li>
-                        <li><a href="<?= site_url('mesin'); ?>" style="color: rgba(255,255,255,0.8); text-decoration: none;">Mesin</a></li>
-                    </ul>
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5>Link Penting</h5>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Tentang Kami</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Layanan</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Blog</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Kontak</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <h6>Kontak</h6>
-                    <p style="font-size: 0.9rem;">
-                        <i class="bi bi-envelope"></i> info@gudangpercetakan.com<br>
-                        <i class="bi bi-telephone"></i> +62-123-4567890
-                    </p>
+                <div class="col-md-4 mb-4">
+                    <div class="footer-section">
+                        <h5>Kontak</h5>
+                        <ul class="footer-links">
+                            <li><i class="bi bi-geo-alt-fill"></i> Jl. Percetakan No. 123, Jakarta</li>
+                            <li><i class="bi bi-telephone-fill"></i> (021) 1234-5678</li>
+                            <li><i class="bi bi-envelope-fill"></i> info@gudangpercetakan.com</li>
+                            <li><i class="bi bi-clock-fill"></i> Senin - Jumat: 08:00 - 17:00</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <hr style="border-color: rgba(255,255,255,0.2);">
-            <p style="margin: 0; font-size: 0.9rem;">
-                &copy; 2024 Sistem Manajemen Gudang Percetakan | Dibuat dengan <i class="bi bi-heart-fill" style="color: #ff69b4;"></i>
-            </p>
+            
+            <div class="footer-bottom">
+                <p class="mb-0">
+                    &copy; 2026 Gudang Percetakan. All rights reserved. | 
+                    <a href="#" class="text-decoration-none text-white">Kebijakan Privasi</a> | 
+                    <a href="#" class="text-decoration-none text-white">Syarat & Ketentuan</a>
+                </p>
+            </div>
         </div>
-    </div>
+    </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Chart.js visualizations
+        (function() {
+            const jobData = {
+                labels: ['Menunggu', 'Proses', 'Selesai'],
+                datasets: [{
+                    label: 'Job Order',
+                    data: [
+                        <?= (int)($job_menunggu ?? 0); ?>,
+                        <?= (int)($job_proses ?? 0); ?>,
+                        <?= (int)($job_selesai ?? 0); ?>
+                    ],
+                    backgroundColor: ['#ffc107', '#0dcaf0', '#198754'],
+                    borderColor: ['#e0a800', '#0bb1d3', '#157347'],
+                    borderWidth: 1,
+                }]
+            };
+            const shipData = {
+                labels: ['Menunggu', 'Dalam Pengiriman', 'Terima Penuh'],
+                datasets: [{
+                    label: 'Pengiriman',
+                    data: [
+                        <?= (int)($pengiriman_menunggu ?? 0); ?>,
+                        <?= (int)($pengiriman_proses ?? 0); ?>,
+                        <?= (int)($pengiriman_selesai ?? 0); ?>
+                    ],
+                    backgroundColor: ['#ffc107', '#0dcaf0', '#198754'],
+                    borderColor: ['#e0a800', '#0bb1d3', '#157347'],
+                    borderWidth: 1,
+                }]
+            };
+            const modeDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const gridColor = modeDark ? '#555' : '#ddd';
+            const textColor = modeDark ? '#e0e0e0' : '#333';
+            const commonOptions = {
+                plugins: {
+                    legend: { labels: { color: textColor } },
+                    tooltip: { enabled: true }
+                },
+                scales: {
+                    x: { grid: { color: gridColor }, ticks: { color: textColor } },
+                    y: { grid: { color: gridColor }, ticks: { color: textColor } }
+                }
+            };
+            const jobCtx = document.getElementById('jobStatusChart');
+            const shipCtx = document.getElementById('shipmentStatusChart');
+            if (jobCtx) new Chart(jobCtx, { type: 'bar', data: jobData, options: commonOptions });
+            if (shipCtx) new Chart(shipCtx, { type: 'doughnut', data: shipData, options: { plugins: { legend: { labels: { color: textColor } } } } });
+        })();
+
         // Theme Toggle Functionality
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;

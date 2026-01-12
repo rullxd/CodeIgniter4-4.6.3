@@ -95,6 +95,12 @@ class Inventori extends BaseController
         $model = new BahanBakuModel();
         $id = $this->request->getPost('id');
 
+        // Check if record exists
+        $bahan = $model->find($id);
+        if (!$bahan) {
+            return redirect()->to('/inventori')->with('error', 'Data tidak ditemukan!');
+        }
+
         $rules = [
             'kode_bahan' => "required|is_unique[bahan_baku.kode_bahan,id,{$id}]",
             'nama_bahan' => 'required|min_length[3]',
@@ -109,7 +115,7 @@ class Inventori extends BaseController
         }
 
         try {
-            $model->update($id, [
+            $result = $model->update($id, [
                 'kode_bahan' => strtoupper($this->request->getPost('kode_bahan')),
                 'nama_bahan' => $this->request->getPost('nama_bahan'),
                 'deskripsi' => $this->request->getPost('deskripsi'),
@@ -120,7 +126,11 @@ class Inventori extends BaseController
                 'status' => $this->request->getPost('status')
             ]);
 
-            return redirect()->to('/inventori')->with('success', 'Bahan berhasil diupdate!');
+            if ($result) {
+                return redirect()->to('/inventori')->with('success', 'Bahan berhasil diupdate!');
+            } else {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupdate data!');
+            }
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal mengupdate: ' . $e->getMessage());
         }
