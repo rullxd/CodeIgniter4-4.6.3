@@ -10,15 +10,12 @@ class UserController extends BaseController
     {
         $model = new UserModel();
         
-        // Ambil parameter pencarian dan filter
         $search = $this->request->getGet('search');
         $kota_filter = $this->request->getGet('kota');
         $perPage = $this->request->getGet('per_page') ?? 10;
 
-        // Query builder
         $builder = $model->builder();
 
-        // Search
         if ($search) {
             $builder->groupStart()
                 ->like('Induk', $search)
@@ -28,12 +25,10 @@ class UserController extends BaseController
                 ->groupEnd();
         }
 
-        // Filter by kota
         if ($kota_filter) {
             $builder->where('Kota', $kota_filter);
         }
 
-        // Get data with pagination
         $data = [
             'judul' => 'Manajemen Data User',
             'daftar_user' => $model->orderBy('Induk', 'ASC')->paginate($perPage),
@@ -51,7 +46,6 @@ class UserController extends BaseController
     {
         $model = new UserModel();
 
-        // Validasi input
         $rules = [
             'induk' => 'required|min_length[3]|max_length[20]',
             'nama_lengkap' => 'required|min_length[3]|max_length[100]',
@@ -63,7 +57,6 @@ class UserController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Data tidak valid! Periksa kembali input Anda.');
         }
 
-        // Simpan data
         try {
             $model->insert([
                 'Induk' => $this->request->getPost('induk'),
@@ -72,7 +65,6 @@ class UserController extends BaseController
                 'Kota' => $this->request->getPost('kota'),
             ]);
 
-            // Redirect dengan pesan sukses
             return redirect()->to('/user')->with('success', 'Data user berhasil disimpan!');
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
@@ -97,7 +89,6 @@ class UserController extends BaseController
         $induk_lama = $this->request->getPost('induk_lama');
         $induk_baru = $this->request->getPost('induk');
 
-        // Validasi input
         $rules = [
             'induk' => 'required|min_length[3]|max_length[20]',
             'nama_lengkap' => 'required|min_length[3]|max_length[100]',
@@ -109,9 +100,7 @@ class UserController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Data tidak valid! Periksa kembali input Anda.');
         }
 
-        // Update data
         try {
-            // Jika induk berubah, hapus data lama dan insert baru
             if ($induk_lama != $induk_baru) {
                 $user = $model->find($induk_lama);
                 $model->delete($induk_lama);
@@ -122,7 +111,6 @@ class UserController extends BaseController
                     'Kota' => $this->request->getPost('kota'),
                 ]);
             } else {
-                // Jika induk tidak berubah, update biasa
                 $model->update($induk_lama, [
                     'Nama_lengkap' => $this->request->getPost('nama_lengkap'),
                     'Alamat' => $this->request->getPost('alamat'),

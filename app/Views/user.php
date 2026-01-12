@@ -8,9 +8,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="<?= base_url('css/theme.css'); ?>">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
             min-height: 100vh;
             padding: 20px 0;
         }
@@ -20,12 +22,12 @@
             border-radius: 15px;
         }
         .card-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
             color: white;
             border-radius: 15px 15px 0 0 !important;
         }
         .table-hover tbody tr:hover {
-            background-color: rgba(102, 126, 234, 0.1);
+            background-color: rgba(126, 34, 206, 0.1);
         }
     </style>
 </head>
