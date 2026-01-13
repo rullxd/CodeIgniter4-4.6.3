@@ -615,7 +615,7 @@
                         <?php foreach ($recent_shipments as $shipment): ?>
                         <tr>
                             <td><strong><?= htmlspecialchars($shipment['nomor_pengiriman']); ?></strong></td>
-                            <td><?= htmlspecialchars($shipment['nama_driver'] ?? 'N/A'); ?></td>
+                            <td><?= htmlspecialchars($shipment['driver_nama'] ?? 'N/A'); ?></td>
                             <td>
                                 <span style="color: #666;">
                                     <?= date('d M Y', strtotime($shipment['tgl_pengiriman'])); ?>

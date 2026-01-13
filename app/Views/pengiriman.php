@@ -323,18 +323,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="nama_driver" class="form-label">Nama Driver</label>
-                        <input type="text" class="form-control" id="nama_driver" name="nama_driver" placeholder="Nama driver pengiriman" required>
+                        <label for="driver_nama" class="form-label">Nama Driver</label>
+                        <input type="text" class="form-control" id="driver_nama" name="driver_nama" placeholder="Nama driver pengiriman" required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label for="no_telp_driver" class="form-label">No. Telepon Driver</label>
-                        <input type="tel" class="form-control" id="no_telp_driver" name="no_telp_driver" placeholder="Nomor telepon driver" required>
+                        <label for="driver_telepon" class="form-label">No. Telepon Driver</label>
+                        <input type="tel" class="form-control" id="driver_telepon" name="driver_telepon" placeholder="Nomor telepon driver" required>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="no_plat_kendaraan" class="form-label">No. Plat Kendaraan</label>
-                        <input type="text" class="form-control" id="no_plat_kendaraan" name="no_plat_kendaraan" placeholder="Misal: AB 1234 CD">
+                        <label for="no_kendaraan" class="form-label">No. Plat Kendaraan</label>
+                        <input type="text" class="form-control" id="no_kendaraan" name="no_kendaraan" placeholder="Misal: AB 1234 CD">
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="alamat_tujuan" class="form-label">Alamat Tujuan</label>
@@ -343,18 +343,14 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="nama_penerima" class="form-label">Nama Penerima</label>
-                        <input type="text" class="form-control" id="nama_penerima" name="nama_penerima" placeholder="Nama orang yang menerima">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="no_telp_penerima" class="form-label">No. Telepon Penerima</label>
-                        <input type="tel" class="form-control" id="no_telp_penerima" name="no_telp_penerima" placeholder="Nomor telepon penerima">
+                        <label for="penerima_nama" class="form-label">Nama Penerima</label>
+                        <input type="text" class="form-control" id="penerima_nama" name="penerima_nama" placeholder="Nama orang yang menerima">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-12 mb-3">
-                        <label for="keterangan" class="form-label">Keterangan</label>
-                        <textarea class="form-control" id="keterangan" name="keterangan" rows="2" placeholder="Catatan tambahan tentang pengiriman"></textarea>
+                        <label for="catatan_pengiriman" class="form-label">Catatan Pengiriman</label>
+                        <textarea class="form-control" id="catatan_pengiriman" name="catatan_pengiriman" rows="2" placeholder="Catatan tambahan tentang pengiriman"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -416,7 +412,7 @@
                         <?php foreach ($daftar_pengiriman as $pg): ?>
                         <tr>
                             <td><strong><?= htmlspecialchars($pg['nomor_pengiriman']); ?></strong></td>
-                            <td><?= htmlspecialchars($pg['nama_driver'] ?? '-'); ?></td>
+                            <td><?= htmlspecialchars($pg['driver_nama'] ?? '-'); ?></td>
                             <td><?= htmlspecialchars(substr($pg['alamat_tujuan'], 0, 30)); ?>...</td>
                             <td><?= date('d M Y', strtotime($pg['tgl_pengiriman'])); ?></td>
                             <td>
@@ -499,19 +495,19 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="editNamaDriver" class="form-label">Nama Driver <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="editNamaDriver" name="nama_driver" required>
+                                <label for="editDriverNama" class="form-label">Nama Driver <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editDriverNama" name="driver_nama" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="editNoTelpDriver" class="form-label">No. Telp Driver <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="editNoTelpDriver" name="no_telp_driver" required>
+                                <label for="editDriverTelepon" class="form-label">No. Telp Driver <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editDriverTelepon" name="driver_telepon" required>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="editNoPlatKendaraan" class="form-label">No. Plat Kendaraan</label>
-                                <input type="text" class="form-control" id="editNoPlatKendaraan" name="no_plat_kendaraan">
+                                <label for="editNoKendaraan" class="form-label">No. Plat Kendaraan</label>
+                                <input type="text" class="form-control" id="editNoKendaraan" name="no_kendaraan">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="editAlamatTujuan" class="form-label">Alamat Tujuan <span class="text-danger">*</span></label>
@@ -521,17 +517,13 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="editNamaPenerima" class="form-label">Nama Penerima</label>
-                                <input type="text" class="form-control" id="editNamaPenerima" name="nama_penerima">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="editNoTelpPenerima" class="form-label">No. Telp Penerima</label>
-                                <input type="text" class="form-control" id="editNoTelpPenerima" name="no_telp_penerima">
+                                <label for="editPenerimaNama" class="form-label">Nama Penerima</label>
+                                <input type="text" class="form-control" id="editPenerimaNama" name="penerima_nama">
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="editKeterangan" class="form-label">Keterangan</label>
+                            <label for="editCatatan" class="form-label">Catatan Pengiriman</label>
                             <textarea class="form-control" id="editKeterangan" name="keterangan" rows="3"></textarea>
                         </div>
                     </div>
@@ -637,14 +629,13 @@
                 .then(data => {
                     document.getElementById('editId').value = data.id;
                     document.getElementById('editNomorPengiriman').value = data.nomor_pengiriman;
-                    document.getElementById('editNamaDriver').value = data.nama_driver;
-                    document.getElementById('editNoTelpDriver').value = data.no_telp_driver || '';
-                    document.getElementById('editNoPlatKendaraan').value = data.no_plat_kendaraan || '';
+                    document.getElementById('editDriverNama').value = data.driver_nama;
+                    document.getElementById('editDriverTelepon').value = data.driver_telepon || '';
+                    document.getElementById('editNoKendaraan').value = data.no_kendaraan || '';
                     document.getElementById('editAlamatTujuan').value = data.alamat_tujuan || '';
-                    document.getElementById('editNamaPenerima').value = data.nama_penerima || '';
-                    document.getElementById('editNoTelpPenerima').value = data.no_telp_penerima || '';
+                    document.getElementById('editPenerimaNama').value = data.penerima_nama || '';
                     document.getElementById('editStatus').value = data.status;
-                    document.getElementById('editKeterangan').value = data.keterangan || '';
+                    document.getElementById('editCatatan').value = data.catatan_pengiriman || '';
                     
                     var modal = new bootstrap.Modal(document.getElementById('modalEdit'));
                     modal.show();

@@ -24,6 +24,8 @@ class BahanBakuModel extends Model
         'stok_minimum',
         'harga_satuan',
         'supplier',
-        'status'
+        'status',
+        'created_at',
+        'updated_at'
     ];
 }

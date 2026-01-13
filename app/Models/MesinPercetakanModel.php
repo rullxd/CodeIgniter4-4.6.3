@@ -22,6 +22,8 @@ class MesinPercetakanModel extends Model
         'kapasitas',
         'kondisi',
         'lokasi',
-        'keterangan'
+        'keterangan',
+        'created_at',
+        'updated_at'
     ];
 }

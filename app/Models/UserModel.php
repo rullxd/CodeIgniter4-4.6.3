@@ -6,32 +6,44 @@ use CodeIgniter\Model;
 
 class UserModel extends Model
 {
-    protected $table      = 'user';
-    protected $primaryKey = 'Induk';
-    protected $useAutoIncrement = false;
+    protected $table      = 'users';
+    protected $primaryKey = 'id';
+    protected $useAutoIncrement = true;
     protected $returnType = 'array';
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
 
     protected $allowedFields = [
-        'Induk',
-        'Nama_lengkap',
-        'Alamat',
-        'Kota'
+        'username',
+        'email',
+        'password_hash',
+        'nama_lengkap',
+        'role',
+        'status',
+        'last_login',
+        'created_at',
+        'updated_at'
     ];
 
     protected $validationRules = [
-        'Induk' => 'required|min_length[3]|max_length[20]',
-        'Nama_lengkap' => 'required|min_length[3]|max_length[100]',
-        'Alamat' => 'required|min_length[5]',
-        'Kota' => 'required|min_length[3]|max_length[50]'
+        'username' => 'required|min_length[3]|max_length[50]|is_unique[users.username]',
+        'email' => 'required|valid_email|is_unique[users.email]',
+        'password_hash' => 'required|min_length[6]',
+        'nama_lengkap' => 'permit_empty|max_length[100]',
+        'role' => 'permit_empty|in_list[Admin,Manager,Staff,Viewer]',
+        'status' => 'permit_empty|in_list[Aktif,Nonaktif]'
     ];
 
     protected $validationMessages = [
-        'Induk' => [
-            'required' => 'Nomor Induk harus diisi',
+        'username' => [
+            'required' => 'Username harus diisi',
+            'is_unique' => 'Username sudah terdaftar'
         ],
-        'Nama_lengkap' => [
-            'required' => 'Nama Lengkap harus diisi'
+        'email' => [
+            'required' => 'Email harus diisi',
+            'valid_email' => 'Format email tidak valid',
+            'is_unique' => 'Email sudah terdaftar'
         ]
     ];
 }

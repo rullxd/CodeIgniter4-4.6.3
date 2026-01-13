@@ -18,7 +18,7 @@ class Pengiriman extends BaseController
         if ($search) {
             $model->groupStart()
                 ->like('nomor_pengiriman', $search)
-                ->orLike('nama_driver', $search)
+                ->orLike('driver_nama', $search)
                 ->orLike('alamat_tujuan', $search)
                 ->groupEnd();
         }
@@ -52,8 +52,8 @@ class Pengiriman extends BaseController
         $rules = [
             'nomor_pengiriman' => 'required|is_unique[pengiriman.nomor_pengiriman]',
             'job_order_id' => 'required|numeric',
-            'nama_driver' => 'required|min_length[3]',
-            'no_telp_driver' => 'required|min_length[10]',
+            'driver_nama' => 'required|min_length[3]',
+            'driver_telepon' => 'required|min_length[10]',
             'alamat_tujuan' => 'required|min_length[10]',
         ];
 
@@ -66,14 +66,13 @@ class Pengiriman extends BaseController
                 'nomor_pengiriman' => strtoupper($this->request->getPost('nomor_pengiriman')),
                 'job_order_id' => $this->request->getPost('job_order_id'),
                 'tgl_pengiriman' => date('Y-m-d'),
-                'nama_driver' => $this->request->getPost('nama_driver'),
-                'no_telp_driver' => $this->request->getPost('no_telp_driver'),
-                'no_plat_kendaraan' => $this->request->getPost('no_plat_kendaraan'),
+                'driver_nama' => $this->request->getPost('driver_nama'),
+                'driver_telepon' => $this->request->getPost('driver_telepon'),
+                'no_kendaraan' => $this->request->getPost('no_kendaraan'),
                 'alamat_tujuan' => $this->request->getPost('alamat_tujuan'),
-                'nama_penerima' => $this->request->getPost('nama_penerima'),
-                'no_telp_penerima' => $this->request->getPost('no_telp_penerima'),
+                'penerima_nama' => $this->request->getPost('penerima_nama'),
                 'status' => 'Menunggu',
-                'keterangan' => $this->request->getPost('keterangan')
+                'catatan_pengiriman' => $this->request->getPost('catatan_pengiriman')
             ]);
 
             return redirect()->to('/pengiriman')->with('success', 'Data pengiriman berhasil dibuat!');
@@ -122,8 +121,8 @@ class Pengiriman extends BaseController
 
         $rules = [
             'nomor_pengiriman' => 'required|min_length[3]',
-            'nama_driver' => 'required|min_length[3]',
-            'no_telp_driver' => 'required|min_length[10]',
+            'driver_nama' => 'required|min_length[3]',
+            'driver_telepon' => 'required|min_length[10]',
             'alamat_tujuan' => 'required|min_length[10]',
             'status' => 'required|in_list[Menunggu,Dalam Pengiriman,Terima Penuh,Kembali]',
         ];
@@ -138,18 +137,17 @@ class Pengiriman extends BaseController
         try {
             $updateData = [
                 'nomor_pengiriman' => $inputNomor,
-                'nama_driver' => $this->request->getPost('nama_driver'),
-                'no_telp_driver' => $this->request->getPost('no_telp_driver'),
-                'no_plat_kendaraan' => $this->request->getPost('no_plat_kendaraan'),
+                'driver_nama' => $this->request->getPost('driver_nama'),
+                'driver_telepon' => $this->request->getPost('driver_telepon'),
+                'no_kendaraan' => $this->request->getPost('no_kendaraan'),
                 'alamat_tujuan' => $this->request->getPost('alamat_tujuan'),
-                'nama_penerima' => $this->request->getPost('nama_penerima'),
-                'no_telp_penerima' => $this->request->getPost('no_telp_penerima'),
+                'penerima_nama' => $this->request->getPost('penerima_nama'),
                 'status' => $this->request->getPost('status'),
-                'keterangan' => $this->request->getPost('keterangan')
+                'catatan_pengiriman' => $this->request->getPost('catatan_pengiriman')
             ];
 
             if ($this->request->getPost('status') === 'Terima Penuh') {
-                $updateData['tgl_diterima'] = date('Y-m-d');
+                $updateData['tgl_terima'] = date('Y-m-d');
             }
 
             $result = $model->update($id, $updateData);

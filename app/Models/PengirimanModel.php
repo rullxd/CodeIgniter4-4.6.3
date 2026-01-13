@@ -26,6 +26,8 @@ class PengirimanModel extends Model
         'status',
         'tgl_terima',
         'penerima_nama',
-        'catatan_pengiriman'
+        'catatan_pengiriman',
+        'created_at',
+        'updated_at'
     ];
 }

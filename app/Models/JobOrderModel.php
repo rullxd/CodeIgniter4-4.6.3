@@ -29,6 +29,8 @@ class JobOrderModel extends Model
         'mesin_id',
         'staff_id',
         'biaya_produksi',
-        'keterangan'
+        'keterangan',
+        'created_at',
+        'updated_at'
     ];
 }

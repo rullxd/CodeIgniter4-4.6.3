@@ -22,7 +22,9 @@ class StaffGudangModel extends Model
         'no_telepon',
         'alamat',
         'shift',
-        'status'
+        'status',
+        'created_at',
+        'updated_at'
     ];
 
     // Model-level validation is intentionally disabled to avoid conflicts
